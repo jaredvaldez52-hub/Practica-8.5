@@ -1,0 +1,347 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+:root {
+  --deep-space: #030712;
+  --nebula-dark: #0d1b2a;
+  --nebula-mid: #112240;
+  --star-white: #e8f4fd;
+  --cosmic-blue: #4fc3f7;
+  --aurora-purple: #7c3aed;
+  --aurora-teal: #06b6d4;
+  --star-gold: #fbbf24;
+  --text-muted: #94a3b8;
+  --glow-blue: rgba(79, 195, 247, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Exo 2', sans-serif;
+  background-color: var(--deep-space);
+  color: var(--star-white);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(124, 58, 237, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(79, 195, 247, 0.05) 0%, transparent 70%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Starfield background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 25%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 75%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 65%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 55%, rgba(200,220,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 48% 48%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 30%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 35%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(79, 195, 247, 0.2);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 4px 30px rgba(79, 195, 247, 0.08);
+}
+
+#titulo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+#logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--cosmic-blue);
+  box-shadow: 0 0 15px var(--glow-blue);
+  object-fit: cover;
+}
+
+#titulo h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--cosmic-blue), var(--aurora-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+nav ul li a {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav ul li a:hover {
+  color: var(--cosmic-blue);
+  border-color: rgba(79, 195, 247, 0.4);
+  background: rgba(79, 195, 247, 0.08);
+  box-shadow: 0 0 12px rgba(79, 195, 247, 0.2);
+  text-shadow: 0 0 10px rgba(79, 195, 247, 0.6);
+}
+
+/* ARTICLE */
+article {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+section {
+  flex: 1;
+  background: rgba(17, 34, 64, 0.6);
+  border: 1px solid rgba(79, 195, 247, 0.15);
+  border-radius: 12px;
+  padding: 2.5rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  animation: fadeInUp 0.7s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+section h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cosmic-blue);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+section h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cosmic-blue), transparent);
+}
+
+section p {
+  font-weight: 300;
+  line-height: 1.8;
+  color: #cbd5e1;
+  margin-bottom: 1.2rem;
+  font-size: 0.97rem;
+}
+
+section span {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  color: var(--cosmic-blue);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+section > div {
+  margin: 1.5rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(79, 195, 247, 0.2);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+section > div img {
+  width: 100%;
+  display: block;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+section ul {
+  list-style: none;
+  margin: 1rem 0 1.5rem;
+}
+
+section ul li {
+  padding: 0.6rem 0 0.6rem 1.5rem;
+  border-bottom: 1px solid rgba(79, 195, 247, 0.07);
+  color: #cbd5e1;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  position: relative;
+}
+
+section ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--cosmic-blue);
+  font-size: 0.8rem;
+}
+
+section ul li strong {
+  color: var(--star-white);
+  font-weight: 600;
+}
+
+/* ASIDE */
+aside {
+  width: 240px;
+  flex-shrink: 0;
+  background: rgba(17, 34, 64, 0.7);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(8px);
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 30px rgba(124, 58, 237, 0.08);
+  animation: fadeInUp 0.7s ease 0.15s both;
+}
+
+aside h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--aurora-purple);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+#alumnoperfil img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--aurora-purple);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+  display: block;
+  margin: 0 auto 1.2rem;
+}
+
+aside p {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+
+aside p strong {
+  color: var(--star-white);
+  font-weight: 600;
+}
+
+aside a {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: var(--aurora-teal);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+aside a:hover {
+  background: rgba(6, 182, 212, 0.1);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+}
+
+/* FOOTER */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid rgba(79, 195, 247, 0.1);
+  margin-top: 2rem;
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+  nav ul {
+    gap: 0.3rem;
+  }
+  article {
+    flex-direction: column;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+  }
+  aside {
+    width: 100%;
+  }
+}
